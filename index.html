@@ -296,6 +296,12 @@ html.js .reveal.in { opacity:1; transform:none; }
       <td class="pdur">Short phrases, menus; min. 5 prompts</td>
     </tr>
     <tr>
+      <td class="pname">IVR / Phone System Prompts<span class="ptag">Bulk</span></td>
+      <td>Per line, 50+ lines</td>
+      <td class="pprice cur" data-usd="$15 /line" data-egp="822 /line">$15 /line</td>
+      <td class="pdur">Volume rate, e.g. 53 lines = 43,566 L.E.</td>
+    </tr>
+    <tr>
       <td class="pname">Social Media / Digital Ad</td>
       <td>Starter</td>
       <td class="pprice cur" data-usd="$96 – $120" data-egp="4,800 – 6,000">$96 – $120</td>
@@ -643,6 +649,12 @@ html.js .reveal.in { opacity:1; transform:none; }
       <td class="pdur">عبارات قصيرة وقوائم؛ بحد أدنى 5 رسائل</td>
     </tr>
     <tr>
+      <td class="pname">رد آلي IVR / رسائل هاتفية<span class="ptag">كمية</span></td>
+      <td>بالسطر، 50 سطر فأكثر</td>
+      <td class="pprice cur" data-usd="$15 /سطر" data-egp="822 /سطر">$15 /سطر</td>
+      <td class="pdur">سعر الكميات، مثال: 53 سطر = 43,566 ج.م</td>
+    </tr>
+    <tr>
       <td class="pname">سوشيال ميديا / إعلان رقمي</td>
       <td>أساسي</td>
       <td class="pprice cur" data-usd="$96 – $120" data-egp="4,800 – 6,000">$96 – $120</td>
@@ -935,6 +947,7 @@ html.js .reveal.in { opacity:1; transform:none; }
 
   var RATES = { egyptian: {usd:96, egp:4800}, english: {usd:120, egp:6000}, msa: {usd:120, egp:6000} };
   var IVR = {usd: [30, 48], egp: [1500, 2400]};
+  var BULK = {usd: 15, egp: 822};
   var estMode = 'min';
   var FLAT = { rush: {usd:18, egp:900, n:'Rush / same-day delivery'}, priority: {usd:10, egp:500, n:'Priority 24-hour delivery'}, source: {usd:10, egp:500, n:'Source file / raw audio'}, proof: {usd:6, egp:300, n:'Script proofreading & timing'}, formats: {usd:5, egp:250, n:'Multiple format delivery'} };
   var DIRECTED = {usd:20, egp:1000};
@@ -950,9 +963,11 @@ html.js .reveal.in { opacity:1; transform:none; }
     var rec, recB, total, totalB;
     if (estMode === 'line') {
       var lines = Math.max(5, parseInt(document.getElementById('est-lines').value) || 5);
-      rec = lines * IVR[cur][0];
-      recB = lines * IVR[cur][1];
-      rows.push(['IVR prompts · ' + lines + ' lines × ' + fmt(IVR[cur][0]) + ' – ' + fmt(IVR[cur][1]) + ' /prompt', [rec, recB]]);
+      var bulk = lines >= 50;
+      var lo = bulk ? BULK[cur] : IVR[cur][0], hi = bulk ? BULK[cur] : IVR[cur][1];
+      rec = lines * lo;
+      recB = lines * hi;
+      rows.push(['IVR prompts · ' + lines + ' lines × ' + fmtR(lo, hi) + ' /prompt' + (bulk ? ' · bulk rate' : ''), [rec, recB]]);
     } else {
       var voice = document.getElementById('est-voice').value;
       var mins = parseFloat(document.getElementById('est-mins').value) || 0;
@@ -1079,6 +1094,7 @@ html.js .reveal.in { opacity:1; transform:none; }
 
   var RATES = { egyptian: {usd:96, egp:4800}, english: {usd:120, egp:6000}, msa: {usd:120, egp:6000} };
   var IVR = {usd: [30, 48], egp: [1500, 2400]};
+  var BULK = {usd: 15, egp: 822};
   var estMode = 'min';
   var FLAT = { rush: {usd:18, egp:900, n:'تسليم عاجل / نفس اليوم'}, priority: {usd:10, egp:500, n:'تسليم أولوية 24 ساعة'}, source: {usd:10, egp:500, n:'الملف المصدري / الصوت الخام'}, proof: {usd:6, egp:300, n:'تدقيق النص وضبط التوقيت'}, formats: {usd:5, egp:250, n:'التسليم بصيغ متعددة'} };
   var DIRECTED = {usd:20, egp:1000};
@@ -1094,9 +1110,11 @@ html.js .reveal.in { opacity:1; transform:none; }
     var rec, recB, total, totalB;
     if (estMode === 'line') {
       var lines = Math.max(5, parseInt(document.getElementById('ar-est-lines').value) || 5);
-      rec = lines * IVR[cur][0];
-      recB = lines * IVR[cur][1];
-      rows.push(['رسائل IVR · ' + lines + ' سطر × ' + fmt(IVR[cur][0]) + ' – ' + fmt(IVR[cur][1]) + ' /رسالة', [rec, recB]]);
+      var bulk = lines >= 50;
+      var lo = bulk ? BULK[cur] : IVR[cur][0], hi = bulk ? BULK[cur] : IVR[cur][1];
+      rec = lines * lo;
+      recB = lines * hi;
+      rows.push(['رسائل IVR · ' + lines + ' سطر × ' + fmtR(lo, hi) + ' /رسالة' + (bulk ? ' · سعر الكميات' : ''), [rec, recB]]);
     } else {
       var voice = document.getElementById('ar-est-voice').value;
       var mins = parseFloat(document.getElementById('ar-est-mins').value) || 0;
