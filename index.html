@@ -153,12 +153,12 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
 <style id="zk-load-css">
 #zk-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--paper,#e8e0d0);transition:opacity .45s ease,visibility .45s}
 #zk-splash.done{opacity:0;visibility:hidden;pointer-events:none}
-.zk-load{display:block;width:170px;height:auto;animation:zk-pulse 1.3s ease-in-out infinite;transform-origin:center}
-@keyframes zk-pulse{0%,100%{transform:scaleX(.9) scaleY(.75);opacity:.75}50%{transform:scaleX(1.05) scaleY(1.15);opacity:1}}
-.mast-brand img{animation:zk-nudge 9s ease-in-out infinite;transform-origin:center}
-@keyframes zk-nudge{0%,88%,100%{transform:none}91%{transform:scale(1.12) rotate(-5deg)}94%{transform:scale(1.08) rotate(4deg)}97%{transform:scale(1.02) rotate(-1deg)}}
+.zk-load{display:block;width:170px;height:auto;animation:zk-spin 2s linear infinite;transform-origin:center}
+@keyframes zk-spin{from{transform:perspective(700px) rotateY(0deg)}to{transform:perspective(700px) rotateY(360deg)}}
+.mast-brand img{animation:zk-flip 9s linear infinite;transform-origin:center}
+@keyframes zk-flip{0%{transform:perspective(700px) rotateY(0deg)}22.2%{transform:perspective(700px) rotateY(360deg)}22.3%,100%{transform:none}}
 .dlbtn.is-busy{pointer-events:none;opacity:.85}
-.dlbtn .zk-load-sm{display:none;width:34px;height:auto;animation:zk-pulse 1.3s ease-in-out infinite}
+.dlbtn .zk-load-sm{display:none;width:34px;height:auto;animation:zk-spin 2s linear infinite}
 .dlbtn.is-busy .zk-load-sm{display:inline-block}
 @media (prefers-reduced-motion:reduce){.zk-load,.mast-brand img,.dlbtn .zk-load-sm{animation:none}}
 </style>
