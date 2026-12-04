@@ -163,6 +163,15 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
 .dlbtn .zk-load-sm{display:none;width:34px;height:auto;animation:zk-spin 2s linear infinite}
 .dlbtn.is-busy .zk-load-sm{display:inline-block}
 @media (prefers-reduced-motion:reduce){.zk-load,.mast-brand img,.dlbtn .zk-load-sm{animation:none}}
+
+/* request-quote mode: prices hidden */
+nav .cur-toggle.cur-hidden{display:none}
+a.reqprice{display:inline-block;font-family:var(--gothic);font-size:2rem;line-height:1.05;color:var(--red);letter-spacing:.02em;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px;margin:6px 0 4px}
+html[lang="ar"] a.reqprice{font-family:var(--ar-display);font-size:1.6rem}
+a.reqlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.est-cta{display:block;margin-top:16px;padding:15px 18px;background:var(--red);color:#fff !important;text-align:center;font-family:var(--gothic);font-size:1.3rem;letter-spacing:.04em;text-decoration:none;border-radius:4px}
+html[lang="ar"] .est-cta{font-family:var(--ar-text);font-weight:700}
+.est-cta:hover{opacity:.9}
 </style>
 </head>
 <body><div id="zk-splash" role="status" aria-label="Loading"><img class="zk-load" src="2-loading-mark.png" alt="" width="170" height="88"></div>
@@ -181,7 +190,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
   <div class="hero">
     <div class="eyebrow">Zak Studio · Professional Voice Over Services</div>
     <h1>Rate Card <span class="amp">and</span><br><span class="accent">Terms of Service</span></h1>
-    <p class="sub">All rates are quoted per finished minute of delivered audio unless otherwise stated. Rates apply to commercial projects and are subject to revision based on scope, usage territory, and exclusivity requirements. All prices are listed in USD and Egyptian Pound (L.E.).</p>
+    <p class="sub">All rates are quoted per finished minute of delivered audio unless otherwise stated. Rates apply to commercial projects and are subject to revision based on scope, usage territory, and exclusivity requirements. Prices are shared on request.</p>
     <div class="meta"><span><b>Effective</b> 2026–2027</span><span><b>Instagram</b> <a class="val" href="https://www.instagram.com/zak_voice" target="_blank" rel="noopener">@zak_voice</a></span><span><b>Portfolio</b> <a class="val" href="https://zakstudiopro.github.io/" target="_blank" rel="noopener">zakstudiopro.github.io</a></span></div>
   </div>
 
@@ -191,9 +200,9 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <a class="nl" href="#licensing">03 Licensing</a>
     <a class="nl" href="#addons">04 Add-Ons</a>
     <a class="nl" href="#terms">05 Terms</a>
-    <a class="nl" href="#estimator">06 Estimator</a>
+    <a class="nl" href="#estimator">06 Request a Quote</a>
     <span class="spacer"></span>
-    <div class="cur-toggle">
+    <div class="cur-toggle cur-hidden">
       <button id="btn-usd">$ USD</button>
       <button id="btn-egp" class="on">L.E. EGP</button>
     </div>
@@ -207,21 +216,21 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="card reveal">
       <div class="cname">Egyptian Arabic VO</div>
       <div class="ctag">Dialect</div>
-      <div class="price cur" data-usd="$120" data-egp="6,500 L.E.">$120</div>
+      <a class="reqprice reqlink" href="#" data-req="Egyptian Arabic VO">Request quote</a>
       <div class="per">per finished minute</div>
       <div class="note">Dialect-authentic; ideal for regional campaigns</div>
     </div>
     <div class="card reveal">
       <div class="cname">English VO</div>
       <div class="ctag">Neutral / Broadcast</div>
-      <div class="price cur" data-usd="$140" data-egp="7,500 L.E.">$140</div>
+      <a class="reqprice reqlink" href="#" data-req="English VO">Request quote</a>
       <div class="per">per finished minute</div>
       <div class="note">Neutral / broadcast English</div>
     </div>
     <div class="card reveal">
       <div class="cname">Standard Arabic VO · MSA</div>
       <div class="ctag">Pan-Arab</div>
-      <div class="price cur" data-usd="$140" data-egp="7,500 L.E.">$140</div>
+      <a class="reqprice reqlink" href="#" data-req="Standard Arabic VO · MSA">Request quote</a>
       <div class="per">per finished minute</div>
       <div class="note">Modern Standard Arabic; pan-Arab market reach</div>
     </div>
@@ -230,7 +239,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
 
   <section id="projects">
     <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Rates by Project Nature</h2></div>
-    <p class="sec-sub"><span class="cur" data-usd="$120/min" data-egp="6,500 L.E./min">$120/min</span> is the studio minimum — all project types start here and scale up with complexity, usage, and delivery speed.</p>
+    <p class="sec-sub">Every project starts from the studio's standard rate and scales with complexity, usage, and delivery speed — request a quote for your project.</p>
     <div class="tbl-wrap reveal">
       <table>
         <thead><tr><th>Project Type</th><th>Modifier</th><th class="cur-head">Rate / Min</th><th>Typical Duration</th></tr></thead>
@@ -238,67 +247,67 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <tr>
       <td class="pname">TV / Radio Commercial<span class="ptag">Most common</span></td>
       <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="TV / Radio CommercialMost common">On request</a></td>
       <td class="pdur">15–60 sec</td>
     </tr>
     <tr>
       <td class="pname">Corporate Explainer / Brand Film</td>
       <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="Corporate Explainer / Brand Film">On request</a></td>
       <td class="pdur">1–5 min</td>
     </tr>
     <tr>
       <td class="pname">E-Learning / Training Module</td>
       <td>Starter (bulk)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="E-Learning / Training Module">On request</a></td>
       <td class="pdur">5–60 min; volume pricing on request</td>
     </tr>
     <tr>
       <td class="pname">Documentary / Long-Form Narration</td>
       <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $135" data-egp="6,500 – 7,500">$120 – $135</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="Documentary / Long-Form Narration">On request</a></td>
       <td class="pdur">10 min+</td>
     </tr>
     <tr>
       <td class="pname">Audiobook<span class="ptag">Project quote</span></td>
       <td>Starter (bulk)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="AudiobookProject quote">On request</a></td>
       <td class="pdur">1 hr+; custom quote for full projects</td>
     </tr>
     <tr>
       <td class="pname">IVR / Phone System Prompts</td>
       <td>Per prompt</td>
-      <td class="pprice cur" data-usd="$36 – $58 /prompt" data-egp="2,000 – 3,000 /prompt">$36 – $58 /prompt</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="IVR / Phone System Prompts">On request</a></td>
       <td class="pdur">Short phrases, menus; min. 5 prompts</td>
     </tr>
     <tr>
       <td class="pname">IVR / Phone System Prompts<span class="ptag">Bulk</span></td>
       <td>Per line, 50+ lines</td>
-      <td class="pprice cur" data-usd="$18 /line" data-egp="1,000 /line">$18 /line</td>
-      <td class="pdur">Volume rate, e.g. 53 lines = 53,000 L.E.</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="IVR / Phone System PromptsBulk">On request</a></td>
+      <td class="pdur">Volume rate for 50+ lines (quoted with your request).</td>
     </tr>
     <tr>
       <td class="pname">Social Media / Digital Ad</td>
       <td>Starter</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="Social Media / Digital Ad">On request</a></td>
       <td class="pdur">Under 60 sec</td>
     </tr>
     <tr>
       <td class="pname">Video Game / Animation Character</td>
       <td>+20%</td>
-      <td class="pprice cur" data-usd="$144 – $168" data-egp="8,000 – 9,000">$144 – $168</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="Video Game / Animation Character">On request</a></td>
       <td class="pdur">Per session / per character</td>
     </tr>
     <tr>
       <td class="pname">Promo / Trailer<span class="ptag">High-intensity</span></td>
       <td>+25%</td>
-      <td class="pprice cur" data-usd="$150 – $175" data-egp="8,000 – 9,500">$150 – $175</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="Promo / TrailerHigh-intensity">On request</a></td>
       <td class="pdur">Typically under 2 min</td>
     </tr>
     <tr>
       <td class="pname">Podcast Intro / Outro</td>
       <td>Flat rate</td>
-      <td class="pprice cur" data-usd="$120 flat" data-egp="6,500 flat">$120 flat</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="Podcast Intro / Outro">On request</a></td>
       <td class="pdur">Under 30 sec, per episode or series</td>
     </tr>
         </tbody>
@@ -370,37 +379,37 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="grid4">
     <div class="card addon reveal">
       <div class="aname">Priority / Same-Day Delivery</div>
-      <div class="aprice cur" data-usd="+$30" data-egp="+1,500 L.E.">+$30</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="Priority / Same-Day Delivery">On request</a></div>
       <div class="adesc">Faster than standard: delivery within 24 hours of script approval, or the same business day if the script arrives before 12:00 PM.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">Extra Script Revision (per round)</div>
-      <div class="aprice cur" data-usd="+20% of session fee" data-egp="+20% of session fee">+20% of session fee</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="Extra Script Revision (per round)">On request</a></div>
       <div class="adesc">Each additional take or directed session beyond the included free revision.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">Source File / Raw Audio</div>
-      <div class="aprice cur" data-usd="+$12" data-egp="+500 L.E.">+$12</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="Source File / Raw Audio">On request</a></div>
       <div class="adesc">Delivery of unedited WAV/AIFF source files alongside the final mix.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">Online Directed Session (per hour)</div>
-      <div class="aprice cur" data-usd="+$24" data-egp="+1,500 L.E.">+$24</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="Online Directed Session (per hour)">On request</a></div>
       <div class="adesc">Live real-time direction via Source Connect, Zoom, or Teams.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">Script Proofreading & Timing</div>
-      <div class="aprice cur" data-usd="+$7" data-egp="+500 L.E.">+$7</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="Script Proofreading & Timing">On request</a></div>
       <div class="adesc">Professional review of your script for pronunciation, pacing, and timing notes.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">Multiple Format Delivery</div>
-      <div class="aprice cur" data-usd="+$6" data-egp="+500 L.E.">+$6</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="Multiple Format Delivery">On request</a></div>
       <div class="adesc">Delivery in additional formats (MP3, WAV, FLAC) for broadcast and digital use.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">Translated Script Adaptation</div>
-      <div class="aprice cur" data-usd="By quote" data-egp="By quote">By quote</div>
+      <div class="aprice">By quote</div>
       <div class="adesc">Professional Arabic/English script adaptation for cultural accuracy and natural delivery.</div>
     </div>
     </div>
@@ -412,7 +421,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="acc reveal">
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.01</span> Payment Terms <span class="chev">▸</span></button>
-      <div class="acc-body"><ul><li>50% down payment required upon approval of final script and before recording begins.</li><li>Remaining 50% due upon delivery of the final audio file.</li><li>For projects exceeding $500 USD / 27,000 L.E., a milestone payment schedule may be negotiated.</li><li>Accepted methods: Bank Transfer, InstaPay, PayPal, Wallet Transfer.</li><li>Invoices are issued within 24 hours of project confirmation.</li><li>Overdue balances beyond 7 days of delivery date accrue a 5% late fee per week.</li></ul></div>
+      <div class="acc-body"><ul><li>50% down payment required upon approval of final script and before recording begins.</li><li>Remaining 50% due upon delivery of the final audio file.</li><li>For larger projects, a milestone payment schedule may be negotiated.</li><li>Accepted methods: Bank Transfer, InstaPay, PayPal, Wallet Transfer.</li><li>Invoices are issued within 24 hours of project confirmation.</li><li>Overdue balances beyond 7 days of delivery date accrue a 5% late fee per week.</li></ul></div>
     </div>
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.02</span> Script & Revisions <span class="chev">▸</span></button>
@@ -420,7 +429,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     </div>
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.03</span> Delivery Timeframes <span class="chev">▸</span></button>
-      <div class="acc-body"><ul><li>Standard delivery: within 48 hours of script approval and receipt of down payment.</li><li>Priority / same-day delivery (within 24 hr): +1,500 L.E. / $30 surcharge; for same-day, the script must be received by 12:00 PM.</li><li>Delivery times are business days (Sun–Thu); weekends may be subject to additional charges.</li><li>Complex or long-form projects (15+ min) may require extended timelines discussed at booking.</li><li>Delay caused by late script submission by the client resets the delivery clock.</li></ul></div>
+      <div class="acc-body"><ul><li>Standard delivery: within 48 hours of script approval and receipt of down payment.</li><li>Priority / same-day delivery (within 24 hr): a surcharge applies, quoted with your request; for same-day, the script must be received by 12:00 PM.</li><li>Delivery times are business days (Sun–Thu); weekends may be subject to additional charges.</li><li>Complex or long-form projects (15+ min) may require extended timelines discussed at booking.</li><li>Delay caused by late script submission by the client resets the delivery clock.</li></ul></div>
     </div>
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.04</span> Cancellation Policy <span class="chev">▸</span></button>
@@ -446,8 +455,8 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
   </section>
 
   <section id="estimator">
-    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Cost Estimator</h2></div>
-    <p class="sec-sub">A quick estimate built from the published rates. Every project is quoted individually — the final price is confirmed at booking.</p>
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Request a Quote</h2></div>
+    <p class="sec-sub">Build your request below and send it in one click — you get a quote for your project.</p>
     <div class="est">
       <div class="card est-panel">
         <div class="est-field">
@@ -497,11 +506,11 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
         </div>
       </div>
       <div class="card est-panel est-out">
-        <div class="est-out-title">Estimate</div>
+        <div class="est-out-title">Your request</div>
         <div id="est-rows"></div>
-        <div class="est-total"><span>Estimated total</span><span id="est-total"></span></div>
-        <p class="est-note" id="est-line-note" style="display:none">Per-line pricing applies to IVR / phone system prompts: one line = one prompt, at the published per-prompt rate (min. 5). Other project types are quoted per minute.</p>
-        <p class="est-note">Estimate only, based on the published rate card. License fees apply on top of the recording fee; the final quote is confirmed at booking.</p>
+        <a class="est-cta" id="est-cta" href="https://api.whatsapp.com/send?phone=201016081474" target="_blank" rel="noopener">Request a quote on WhatsApp</a>
+        <p class="est-note" id="est-line-note" style="display:none">Per-line pricing applies to IVR / phone system prompts: one line = one prompt (min. 5). Other project types are quoted per minute.</p>
+        <p class="est-note">Prices are shared on request. License fees apply on top of the recording fee; the final quote is confirmed at booking.</p>
       </div>
     </div>
   </section>
@@ -510,10 +519,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="ntitle">Important Notice</div>
     <p>All rates quoted are for the recording session and basic digital single-territory license only, unless otherwise specified. Usage fees are additional and depend on the scope of distribution agreed upon in the project brief. Rates are subject to change; confirmed bookings are honoured at the rate quoted at time of agreement. VAT/taxes may apply where required by Egyptian law. All currency conversions are approximate and subject to prevailing rates at time of invoicing.</p>
   </div>
-
-  <div class="dl"><a class="dlbtn" href="zak-studio-rate-card-2026-2027-v3.pdf" download><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>Download the simplified rate card (PDF)</a></div>
-
-  <div class="footer">
+<div class="footer">
     <div class="fcta">For custom quotes, retainer packages, or enterprise enquiries:</div>
     <div class="fsite"><a href="https://www.instagram.com/zak_voice" style="color:inherit;text-decoration:none">Instagram @zak_voice</a></div>
     <div class="fport"><a href="https://zakstudiopro.github.io/" style="color:inherit;text-decoration:none">Portfolio: zakstudiopro.github.io</a></div>
@@ -528,7 +534,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
   <div class="hero">
     <div class="eyebrow">Zak Studio · خدمات التعليق الصوتي الاحترافي</div>
     <h1>قائمة الأسعار<br><span class="accent">وشروط الخدمة</span></h1>
-    <p class="sub">جميع الأسعار محسوبة بالدقيقة النهائية المسلَّمة من الصوت ما لم يُذكر خلاف ذلك. تنطبق الأسعار على المشاريع التجارية وقابلة للمراجعة حسب نطاق العمل ومنطقة الاستخدام ومتطلبات الحصرية. جميع الأسعار معروضة بالدولار الأمريكي والجنيه المصري (ج.م).</p>
+    <p class="sub">جميع الأسعار محسوبة بالدقيقة النهائية المسلَّمة من الصوت ما لم يُذكر خلاف ذلك. تنطبق الأسعار على المشاريع التجارية وقابلة للمراجعة حسب نطاق العمل ومنطقة الاستخدام ومتطلبات الحصرية. الأسعار تُشارَك عند الطلب.</p>
     <div class="meta"><span><b>سارية</b> 2026–2027</span><span><b>إنستجرام</b> <a class="val" href="https://www.instagram.com/zak_voice" target="_blank" rel="noopener">@zak_voice</a></span><span><b>معرض الأعمال</b> <a class="val" href="https://zakstudiopro.github.io/" target="_blank" rel="noopener">zakstudiopro.github.io</a></span></div>
   </div>
 
@@ -538,9 +544,9 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <a class="nl" href="#ar-licensing">03 التراخيص</a>
     <a class="nl" href="#ar-addons">04 الإضافات</a>
     <a class="nl" href="#ar-terms">05 الشروط</a>
-    <a class="nl" href="#ar-estimator">06 الحاسبة</a>
+    <a class="nl" href="#ar-estimator">06 اطلب عرض سعر</a>
     <span class="spacer"></span>
-    <div class="cur-toggle">
+    <div class="cur-toggle cur-hidden">
       <button id="ar-btn-usd">$ دولار</button>
       <button id="ar-btn-egp" class="on">ج.م EGP</button>
     </div>
@@ -554,21 +560,21 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="card reveal">
       <div class="cname">تعليق صوتي مصري</div>
       <div class="ctag">لهجة</div>
-      <div class="price cur" data-usd="$120" data-egp="6,500 ج.م">$120</div>
+      <a class="reqprice reqlink" href="#" data-req="تعليق صوتي مصري">اطلب عرض سعر</a>
       <div class="per">بالدقيقة النهائية</div>
       <div class="note">لهجة أصيلة؛ مثالية للحملات الإقليمية</div>
     </div>
     <div class="card reveal">
       <div class="cname">تعليق صوتي إنجليزي</div>
       <div class="ctag">محايد / إذاعي</div>
-      <div class="price cur" data-usd="$140" data-egp="7,500 ج.م">$140</div>
+      <a class="reqprice reqlink" href="#" data-req="تعليق صوتي إنجليزي">اطلب عرض سعر</a>
       <div class="per">بالدقيقة النهائية</div>
       <div class="note">إنجليزية محايدة / إذاعية</div>
     </div>
     <div class="card reveal">
       <div class="cname">تعليق صوتي عربي فصيح</div>
       <div class="ctag">عربي موحّد</div>
-      <div class="price cur" data-usd="$140" data-egp="7,500 ج.م">$140</div>
+      <a class="reqprice reqlink" href="#" data-req="تعليق صوتي عربي فصيح">اطلب عرض سعر</a>
       <div class="per">بالدقيقة النهائية</div>
       <div class="note">العربية الفصحى الحديثة؛ وصول لجميع الأسواق العربية</div>
     </div>
@@ -577,7 +583,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
 
   <section id="ar-projects">
     <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">الأسعار حسب طبيعة المشروع</h2></div>
-    <p class="sec-sub"><span class="cur" data-usd="$120/دقيقة" data-egp="6,500 ج.م/دقيقة">$120/دقيقة</span> هو الحد الأدنى للاستوديو — تبدأ منه جميع أنواع المشاريع وتزيد مع التعقيد والاستخدام وسرعة التسليم.</p>
+    <p class="sec-sub">كل مشروع يبدأ من سعر الاستوديو القياسي ويزيد حسب التعقيد والاستخدام وسرعة التسليم — اطلب عرض سعر لمشروعك.</p>
     <div class="tbl-wrap reveal">
       <table>
         <thead><tr><th>نوع المشروع</th><th>المعامل</th><th class="cur-head">السعر / دقيقة</th><th>المدة المعتادة</th></tr></thead>
@@ -585,67 +591,67 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <tr>
       <td class="pname">إعلان تلفزيوني / إذاعي<span class="ptag">الأكثر شيوعًا</span></td>
       <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="إعلان تلفزيوني / إذاعيالأكثر شيوعًا">عند الطلب</a></td>
       <td class="pdur">15–60 ثانية</td>
     </tr>
     <tr>
       <td class="pname">فيديو تعريفي / فيلم علامة تجارية</td>
       <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="فيديو تعريفي / فيلم علامة تجارية">عند الطلب</a></td>
       <td class="pdur">1–5 دقائق</td>
     </tr>
     <tr>
       <td class="pname">تعليم إلكتروني / وحدة تدريبية</td>
       <td>أساسي (كميات)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="تعليم إلكتروني / وحدة تدريبية">عند الطلب</a></td>
       <td class="pdur">5–60 دقيقة؛ أسعار خاصة للكميات عند الطلب</td>
     </tr>
     <tr>
       <td class="pname">وثائقي / سرد طويل</td>
       <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $135" data-egp="6,500 – 7,500">$120 – $135</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="وثائقي / سرد طويل">عند الطلب</a></td>
       <td class="pdur">+10 دقائق</td>
     </tr>
     <tr>
       <td class="pname">كتاب صوتي<span class="ptag">تسعير بالمشروع</span></td>
       <td>أساسي (كميات)</td>
-      <td class="pprice cur" data-usd="$120 – $130" data-egp="6,500 – 7,000">$120 – $130</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="كتاب صوتيتسعير بالمشروع">عند الطلب</a></td>
       <td class="pdur">+1 ساعة؛ تسعير خاص للمشاريع الكاملة</td>
     </tr>
     <tr>
       <td class="pname">رد آلي IVR / رسائل هاتفية</td>
       <td>بالرسالة</td>
-      <td class="pprice cur" data-usd="$36 – $58 /رسالة" data-egp="2,000 – 3,000 /رسالة">$36 – $58 /رسالة</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="رد آلي IVR / رسائل هاتفية">عند الطلب</a></td>
       <td class="pdur">عبارات قصيرة وقوائم؛ بحد أدنى 5 رسائل</td>
     </tr>
     <tr>
       <td class="pname">رد آلي IVR / رسائل هاتفية<span class="ptag">كمية</span></td>
       <td>بالسطر، 50 سطر فأكثر</td>
-      <td class="pprice cur" data-usd="$18 /سطر" data-egp="1,000 /سطر">$18 /سطر</td>
-      <td class="pdur">سعر الكميات، مثال: 53 سطر = 53,000 ج.م</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="رد آلي IVR / رسائل هاتفيةكمية">عند الطلب</a></td>
+      <td class="pdur">سعر الكميات من 50 سطرًا وأكثر (يُحدَّد مع عرض السعر).</td>
     </tr>
     <tr>
       <td class="pname">سوشيال ميديا / إعلان رقمي</td>
       <td>أساسي</td>
-      <td class="pprice cur" data-usd="$120 – $140" data-egp="6,500 – 7,500">$120 – $140</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="سوشيال ميديا / إعلان رقمي">عند الطلب</a></td>
       <td class="pdur">أقل من 60 ثانية</td>
     </tr>
     <tr>
       <td class="pname">شخصية ألعاب فيديو / أنيميشن</td>
       <td>+20%</td>
-      <td class="pprice cur" data-usd="$144 – $168" data-egp="8,000 – 9,000">$144 – $168</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="شخصية ألعاب فيديو / أنيميشن">عند الطلب</a></td>
       <td class="pdur">بالجلسة / بالشخصية</td>
     </tr>
     <tr>
       <td class="pname">برومو / إعلان تشويقي<span class="ptag">كثافة عالية</span></td>
       <td>+25%</td>
-      <td class="pprice cur" data-usd="$150 – $175" data-egp="8,000 – 9,500">$150 – $175</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="برومو / إعلان تشويقيكثافة عالية">عند الطلب</a></td>
       <td class="pdur">عادة أقل من دقيقتين</td>
     </tr>
     <tr>
       <td class="pname">مقدمة / خاتمة بودكاست</td>
       <td>سعر ثابت</td>
-      <td class="pprice cur" data-usd="$120 flat" data-egp="6,500 flat">$120 flat</td>
+      <td class="pprice"><a class="reqlink" href="#" data-req="مقدمة / خاتمة بودكاست">عند الطلب</a></td>
       <td class="pdur">أقل من 30 ثانية، لكل حلقة أو سلسلة</td>
     </tr>
         </tbody>
@@ -717,37 +723,37 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="grid4">
     <div class="card addon reveal">
       <div class="aname">تسليم أولوية / نفس اليوم</div>
-      <div class="aprice cur" data-usd="+$30" data-egp="+1,500 ج.م">+$30</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="تسليم أولوية / نفس اليوم">عند الطلب</a></div>
       <div class="adesc">أسرع من المعتاد: التسليم خلال 24 ساعة من اعتماد النص، أو في نفس يوم العمل إذا وصل النص قبل 12 ظهرًا.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">مراجعة إضافية للنص (لكل جولة)</div>
-      <div class="aprice cur" data-usd="+20% من أجر الجلسة" data-egp="+20% من أجر الجلسة">+20% من أجر الجلسة</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="مراجعة إضافية للنص (لكل جولة)">عند الطلب</a></div>
       <div class="adesc">كل تسجيل أو جلسة توجيه إضافية بعد المراجعة المجانية المشمولة.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">الملف المصدري / الصوت الخام</div>
-      <div class="aprice cur" data-usd="+$12" data-egp="+500 ج.م">+$12</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="الملف المصدري / الصوت الخام">عند الطلب</a></div>
       <div class="adesc">تسليم ملفات WAV/AIFF غير المعدلة مع الميكس النهائي.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">جلسة توجيه مباشر أونلاين (بالساعة)</div>
-      <div class="aprice cur" data-usd="+$24" data-egp="+1,500 ج.م">+$24</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="جلسة توجيه مباشر أونلاين (بالساعة)">عند الطلب</a></div>
       <div class="adesc">توجيه مباشر لحظي عبر Source Connect أو Zoom أو Teams.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">تدقيق النص وضبط التوقيت</div>
-      <div class="aprice cur" data-usd="+$7" data-egp="+500 ج.م">+$7</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="تدقيق النص وضبط التوقيت">عند الطلب</a></div>
       <div class="adesc">مراجعة احترافية للنص من حيث النطق والإيقاع وملاحظات التوقيت.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">التسليم بصيغ متعددة</div>
-      <div class="aprice cur" data-usd="+$6" data-egp="+500 ج.م">+$6</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="التسليم بصيغ متعددة">عند الطلب</a></div>
       <div class="adesc">التسليم بصيغ إضافية (MP3, WAV, FLAC) للاستخدام الإذاعي والرقمي.</div>
     </div>
     <div class="card addon reveal">
       <div class="aname">إعداد النص المترجم</div>
-      <div class="aprice cur" data-usd="بالتسعير" data-egp="بالتسعير">بالتسعير</div>
+      <div class="aprice"><a class="reqlink" href="#" data-req="إعداد النص المترجم">عند الطلب</a></div>
       <div class="adesc">إعداد احترافي للنص عربي/إنجليزي بدقة ثقافية وأداء طبيعي.</div>
     </div>
     </div>
@@ -759,7 +765,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="acc reveal">
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.01</span> شروط الدفع <span class="chev">◂</span></button>
-      <div class="acc-body"><ul><li>دفعة مقدمة 50% عند اعتماد النص النهائي وقبل بدء التسجيل.</li><li>الـ50% المتبقية عند تسليم الملف الصوتي النهائي.</li><li>للمشاريع التي تتجاوز 500 دولار / 27,000 ج.م، يمكن التفاوض على جدول دفعات مرحلية.</li><li>الوسائل المقبولة: تحويل بنكي، انستاباي، PayPal، محفظة إلكترونية.</li><li>تصدر الفواتير خلال 24 ساعة من تأكيد المشروع.</li><li>المبالغ المتأخرة أكثر من 7 أيام بعد التسليم تتراكم عليها غرامة 5% أسبوعيًا.</li></ul></div>
+      <div class="acc-body"><ul><li>دفعة مقدمة 50% عند اعتماد النص النهائي وقبل بدء التسجيل.</li><li>الـ50% المتبقية عند تسليم الملف الصوتي النهائي.</li><li>للمشاريع الكبيرة، يمكن التفاوض على جدول دفعات مرحلية.</li><li>الوسائل المقبولة: تحويل بنكي، انستاباي، PayPal، محفظة إلكترونية.</li><li>تصدر الفواتير خلال 24 ساعة من تأكيد المشروع.</li><li>المبالغ المتأخرة أكثر من 7 أيام بعد التسليم تتراكم عليها غرامة 5% أسبوعيًا.</li></ul></div>
     </div>
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.02</span> النص والمراجعات <span class="chev">◂</span></button>
@@ -767,7 +773,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     </div>
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.03</span> مواعيد التسليم <span class="chev">◂</span></button>
-      <div class="acc-body"><ul><li>التسليم القياسي: خلال 48 ساعة من اعتماد النص واستلام الدفعة المقدمة.</li><li>التسليم السريع (خلال 24 ساعة / نفس اليوم): رسوم إضافية 1,500 ج.م / 30 دولار؛ وللتسليم في نفس اليوم يجب استلام النص قبل 12 ظهرًا.</li><li>مواعيد التسليم بأيام العمل (الأحد–الخميس)؛ وقد تخضع عطلة نهاية الأسبوع لرسوم إضافية.</li><li>المشاريع المعقدة أو الطويلة (+15 دقيقة) قد تحتاج جداول ممتدة تُتفق عند الحجز.</li><li>التأخير الناتج عن تأخر العميل في تسليم النص يعيد ضبط عداد التسليم.</li></ul></div>
+      <div class="acc-body"><ul><li>التسليم القياسي: خلال 48 ساعة من اعتماد النص واستلام الدفعة المقدمة.</li><li>التسليم السريع (خلال 24 ساعة / نفس اليوم): رسوم إضافية تُحدَّد مع عرض السعر؛ وللتسليم في نفس اليوم يجب استلام النص قبل 12 ظهرًا.</li><li>مواعيد التسليم بأيام العمل (الأحد–الخميس)؛ وقد تخضع عطلة نهاية الأسبوع لرسوم إضافية.</li><li>المشاريع المعقدة أو الطويلة (+15 دقيقة) قد تحتاج جداول ممتدة تُتفق عند الحجز.</li><li>التأخير الناتج عن تأخر العميل في تسليم النص يعيد ضبط عداد التسليم.</li></ul></div>
     </div>
     <div class="acc-item">
       <button class="acc-head"><span class="tno">T.04</span> سياسة الإلغاء <span class="chev">◂</span></button>
@@ -793,8 +799,8 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
   </section>
 
   <section id="ar-estimator">
-    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">حاسبة التكلفة</h2></div>
-    <p class="sec-sub">تقدير سريع مبني على الأسعار المنشورة. كل مشروع يُسعَّر على حدة — والسعر النهائي يُؤكد عند الحجز.</p>
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">اطلب عرض سعر</h2></div>
+    <p class="sec-sub">جهّز طلبك بالأسفل وأرسله بضغطة واحدة — يصلك عرض سعر لمشروعك.</p>
     <div class="est">
       <div class="card est-panel">
         <div class="est-field">
@@ -831,7 +837,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
           </select>
         </div>
         <div class="est-field">
-          <label>Add-ons</label>
+          <label>الإضافات</label>
           <div class="est-checks">
             <label class="est-check"><input type="checkbox" id="ar-est-priority"> تسليم أولوية / نفس اليوم</label>
             <label class="est-check"><input type="checkbox" id="ar-est-source"> الملف المصدري / الصوت الخام</label>
@@ -844,11 +850,11 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
         </div>
       </div>
       <div class="card est-panel est-out">
-        <div class="est-out-title">التقدير</div>
+        <div class="est-out-title">طلبك</div>
         <div id="ar-est-rows"></div>
-        <div class="est-total"><span>الإجمالي التقديري</span><span id="ar-est-total"></span></div>
-        <p class="est-note" id="ar-est-line-note" style="display:none">تسعير السطر ينطبق على رسائل الرد الآلي IVR: السطر الواحد = رسالة واحدة، بالسعر المنشور لكل رسالة (بحد أدنى 5). باقي أنواع المشاريع تُسعَّر بالدقيقة.</p>
-        <p class="est-note">تقدير فقط، استنادًا إلى قائمة الأسعار المنشورة. رسوم الترخيص تُضاف فوق أجر التسجيل؛ والعرض النهائي يُؤكد عند الحجز.</p>
+        <a class="est-cta" id="ar-est-cta" href="https://api.whatsapp.com/send?phone=201016081474" target="_blank" rel="noopener">اطلب عرض سعر على واتساب</a>
+        <p class="est-note" id="ar-est-line-note" style="display:none">تسعير السطر ينطبق على رسائل الرد الآلي IVR: السطر الواحد = رسالة واحدة (بحد أدنى 5). باقي أنواع المشاريع تُسعَّر بالدقيقة.</p>
+        <p class="est-note">الأسعار تُشارَك عند الطلب. رسوم الترخيص تُضاف فوق أجر التسجيل؛ والعرض النهائي يُؤكد عند الحجز.</p>
       </div>
     </div>
   </section>
@@ -857,10 +863,7 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     <div class="ntitle">تنبيه مهم</div>
     <p>جميع الأسعار المعروضة هي لجلسة التسجيل والترخيص الرقمي الأساسي لمنطقة واحدة فقط، ما لم يُذكر خلاف ذلك. رسوم الاستخدام إضافية وتعتمد على نطاق التوزيع المتفق عليه في موجز المشروع. الأسعار قابلة للتغيير؛ والحجوزات المؤكدة تُحترم بالسعر المتفق عليه وقت الاتفاق. قد تنطبق ضريبة القيمة المضافة/الضرائب حيث يشترط القانون المصري. جميع تحويلات العملة تقريبية وتخضع للأسعار السائدة وقت إصدار الفاتورة.</p>
   </div>
-
-  <div class="dl"><a class="dlbtn" href="zak-studio-rate-card-2026-2027-v3.pdf" download><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>تحميل قائمة الأسعار المبسطة (PDF)</a></div>
-
-  <div class="footer">
+<div class="footer">
     <div class="fcta">للعروض الخاصة وباقات التعاقد واستفسارات الشركات:</div>
     <div class="fsite"><a href="https://www.instagram.com/zak_voice" style="color:inherit;text-decoration:none">إنستجرام @zak_voice</a></div>
     <div class="fport"><a href="https://zakstudiopro.github.io/" style="color:inherit;text-decoration:none">معرض الأعمال: zakstudiopro.github.io</a></div>
@@ -909,71 +912,33 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     ENROOT.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
   }
 
-  var RATES = { egyptian: {usd:120, egp:6500}, english: {usd:140, egp:7500}, msa: {usd:140, egp:7500} };
-  var IVR = {usd: [36, 58], egp: [2000, 3000]};
-  var BULK = {usd: 18, egp: 1000};
   var estMode = 'min';
-  var FLAT = { priority: {usd:30, egp:1500, n:'Priority / same-day delivery'}, source: {usd:12, egp:500, n:'Source file / raw audio'}, proof: {usd:7, egp:500, n:'Script proofreading & timing'}, formats: {usd:6, egp:500, n:'Multiple format delivery'} };
-  var DIRECTED = {usd:24, egp:1500};
-  function fmt(v) {
-    var r = Math.round(v * 100) / 100;
-    var t = r.toLocaleString('en-US', { maximumFractionDigits: 2 });
-    return cur === 'egp' ? t + ' L.E.' : '$' + t;
-  }
-  function fmtR(a, b) { return a === b ? fmt(a) : fmt(a) + ' – ' + fmt(b); }
-  function renderEst() {
-    var licPct = parseFloat(document.getElementById('est-lic').value) || 0;
+  var ADDONS = ['priority','source','proof','formats','directed','revision','excl'];
+  function cleanTxt(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function renderReq() {
     var rows = [];
-    var rec, recB, total, totalB;
     if (estMode === 'line') {
       var lines = Math.max(5, parseInt(document.getElementById('est-lines').value) || 5);
-      var bulk = lines >= 50;
-      var lo = bulk ? BULK[cur] : IVR[cur][0], hi = bulk ? BULK[cur] : IVR[cur][1];
-      rec = lines * lo;
-      recB = lines * hi;
-      rows.push(['IVR prompts · ' + lines + ' lines × ' + fmtR(lo, hi) + ' /prompt' + (bulk ? ' · bulk rate' : ''), [rec, recB]]);
+      rows.push('IVR prompts · ' + lines + ' lines');
     } else {
-      var voice = document.getElementById('est-voice').value;
-      var mins = parseFloat(document.getElementById('est-mins').value) || 0;
-      var billed = Math.max(1, mins);
-      var rate = RATES[voice][cur];
-      rec = rate * billed;
-      recB = rec;
-      rows.push(['Recording fee · ' + fmt(rate) + ' × ' + billed + ' min' + (mins < 1 ? ' · billed as 1 min minimum' : ''), [rec, recB]]);
+      var vsel = document.getElementById('est-voice');
+      var mins = Math.max(1, parseFloat(document.getElementById('est-mins').value) || 1);
+      rows.push('Voice · ' + vsel.options[vsel.selectedIndex].text);
+      rows.push('Length · ' + mins + ' finished min');
     }
-    if (licPct > 0) rows.push(['Usage license · +' + licPct + '%', [rec * licPct / 100, recB * licPct / 100]]);
-    total = rec + (licPct > 0 ? rec * licPct / 100 : 0);
-    totalB = recB + (licPct > 0 ? recB * licPct / 100 : 0);
-    Object.keys(FLAT).forEach(function(k) {
-      if (document.getElementById('est-' + k).checked) {
-        var v = FLAT[k][cur];
-        rows.push([FLAT[k].n, [v, v]]);
-        total += v;
-        totalB += v;
-      }
+    var lsel = document.getElementById('est-lic');
+    rows.push('License · ' + lsel.options[lsel.selectedIndex].text);
+    var adds = [];
+    ADDONS.forEach(function(k) {
+      var el = document.getElementById('est-' + k);
+      if (el && el.checked) adds.push(cleanTxt(el.parentNode.textContent));
     });
-    if (document.getElementById('est-directed').checked) {
-      var h = parseInt(document.getElementById('est-hours').value) || 1;
-      var dv = DIRECTED[cur] * h;
-      rows.push(['Directed session · ' + h + ' hr', [dv, dv]]);
-      total += dv;
-      totalB += dv;
-    }
-    if (document.getElementById('est-revision').checked) {
-      var rd = parseInt(document.getElementById('est-rounds').value) || 1;
-      rows.push(['Extra revision · ' + rd + ' × 20% of session', [rec * 0.2 * rd, recB * 0.2 * rd]]);
-      total += rec * 0.2 * rd;
-      totalB += recB * 0.2 * rd;
-    }
-    if (document.getElementById('est-excl').checked) {
-      rows.push(['Exclusivity · 30% of recording fee', [rec * 0.3, recB * 0.3]]);
-      total += rec * 0.3;
-      totalB += recB * 0.3;
-    }
+    rows.push('Add-ons · ' + (adds.length ? adds.join(', ') : 'none'));
     document.getElementById('est-rows').innerHTML = rows.map(function(r) {
-      return '<div class="est-row"><span>' + r[0] + '</span><span class="v">' + fmtR(r[1][0], r[1][1]) + '</span></div>';
+      return '<div class="est-row"><span>' + r + '</span></div>';
     }).join('');
-    document.getElementById('est-total').textContent = fmtR(total, totalB);
+    var msg = 'Hi Zak, I\'d like a quote (from your rate card):\n' + rows.map(function(r){ return '• ' + r; }).join('\n');
+    document.getElementById('est-cta').href = 'https://api.whatsapp.com/send?phone=201016081474&text=' + encodeURIComponent(msg);
   }
   function setMode(m) {
     estMode = m;
@@ -983,19 +948,19 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     document.getElementById('est-mins-field').style.display = m === 'line' ? 'none' : '';
     document.getElementById('est-lines-field').style.display = m === 'line' ? '' : 'none';
     document.getElementById('est-line-note').style.display = m === 'line' ? '' : 'none';
-    renderEst();
+    renderReq();
   }
   document.getElementById('est-mode-min').addEventListener('click', function() { setMode('min'); });
   document.getElementById('est-mode-line').addEventListener('click', function() { setMode('line'); });
-  document.getElementById('est-lines').addEventListener('input', renderEst);
+  document.getElementById('est-lines').addEventListener('input', renderReq);
   if (params.get('mode') === 'line') setMode('line');
   if (params.get('lines')) document.getElementById('est-lines').value = params.get('lines');
   ['est-voice','est-mins','est-lic','est-priority','est-source','est-proof','est-formats','est-directed','est-hours','est-revision','est-rounds','est-excl'].forEach(function(id) {
     var el = document.getElementById(id);
-    el.addEventListener('input', renderEst);
-    el.addEventListener('change', renderEst);
+    el.addEventListener('input', renderReq);
+    el.addEventListener('change', renderReq);
   });
-  if (params.get('voice') && RATES[params.get('voice')]) document.getElementById('est-voice').value = params.get('voice');
+  if (params.get('voice') && ['egyptian','english','msa'].indexOf(params.get('voice')) >= 0) document.getElementById('est-voice').value = params.get('voice');
   if (params.get('mins')) document.getElementById('est-mins').value = params.get('mins');
   if (params.get('lic')) document.getElementById('est-lic').value = params.get('lic');
   (params.get('add') || '').split(',').forEach(function(a) {
@@ -1003,8 +968,8 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     if (el && el.type === 'checkbox') el.checked = true;
   });
   var _setCur = setCur;
-  setCur = function(c) { _setCur(c); renderEst(); };
-  renderEst();
+  setCur = function(c) { _setCur(c); renderReq(); };
+  renderReq();
 
   var links = ENROOT.querySelectorAll('.nav a.nl');
   var secs = ENROOT.querySelectorAll('section');
@@ -1056,71 +1021,33 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     ARROOT.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
   }
 
-  var RATES = { egyptian: {usd:120, egp:6500}, english: {usd:140, egp:7500}, msa: {usd:140, egp:7500} };
-  var IVR = {usd: [36, 58], egp: [2000, 3000]};
-  var BULK = {usd: 18, egp: 1000};
   var estMode = 'min';
-  var FLAT = { priority: {usd:30, egp:1500, n:'تسليم أولوية / نفس اليوم'}, source: {usd:12, egp:500, n:'الملف المصدري / الصوت الخام'}, proof: {usd:7, egp:500, n:'تدقيق النص وضبط التوقيت'}, formats: {usd:6, egp:500, n:'التسليم بصيغ متعددة'} };
-  var DIRECTED = {usd:24, egp:1500};
-  function fmt(v) {
-    var r = Math.round(v * 100) / 100;
-    var t = r.toLocaleString('en-US', { maximumFractionDigits: 2 });
-    return cur === 'egp' ? t + ' ج.م' : '$' + t;
-  }
-  function fmtR(a, b) { return a === b ? fmt(a) : fmt(a) + ' – ' + fmt(b); }
-  function renderEst() {
-    var licPct = parseFloat(document.getElementById('ar-est-lic').value) || 0;
+  var ADDONS = ['priority','source','proof','formats','directed','revision','excl'];
+  function cleanTxt(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function renderReq() {
     var rows = [];
-    var rec, recB, total, totalB;
     if (estMode === 'line') {
       var lines = Math.max(5, parseInt(document.getElementById('ar-est-lines').value) || 5);
-      var bulk = lines >= 50;
-      var lo = bulk ? BULK[cur] : IVR[cur][0], hi = bulk ? BULK[cur] : IVR[cur][1];
-      rec = lines * lo;
-      recB = lines * hi;
-      rows.push(['رسائل IVR · ' + lines + ' سطر × ' + fmtR(lo, hi) + ' /رسالة' + (bulk ? ' · سعر الكميات' : ''), [rec, recB]]);
+      rows.push('رسائل IVR · ' + lines + ' سطر');
     } else {
-      var voice = document.getElementById('ar-est-voice').value;
-      var mins = parseFloat(document.getElementById('ar-est-mins').value) || 0;
-      var billed = Math.max(1, mins);
-      var rate = RATES[voice][cur];
-      rec = rate * billed;
-      recB = rec;
-      rows.push(['أجر التسجيل · ' + fmt(rate) + ' × ' + billed + ' دقيقة' + (mins < 1 ? ' · تُحتسب دقيقة كاملة كحد أدنى' : ''), [rec, recB]]);
+      var vsel = document.getElementById('ar-est-voice');
+      var mins = Math.max(1, parseFloat(document.getElementById('ar-est-mins').value) || 1);
+      rows.push('الصوت · ' + vsel.options[vsel.selectedIndex].text);
+      rows.push('المدة · ' + mins + ' دقيقة نهائية');
     }
-    if (licPct > 0) rows.push(['ترخيص الاستخدام · +' + licPct + '%', [rec * licPct / 100, recB * licPct / 100]]);
-    total = rec + (licPct > 0 ? rec * licPct / 100 : 0);
-    totalB = recB + (licPct > 0 ? recB * licPct / 100 : 0);
-    Object.keys(FLAT).forEach(function(k) {
-      if (document.getElementById('ar-est-' + k).checked) {
-        var v = FLAT[k][cur];
-        rows.push([FLAT[k].n, [v, v]]);
-        total += v;
-        totalB += v;
-      }
+    var lsel = document.getElementById('ar-est-lic');
+    rows.push('الترخيص · ' + lsel.options[lsel.selectedIndex].text);
+    var adds = [];
+    ADDONS.forEach(function(k) {
+      var el = document.getElementById('ar-est-' + k);
+      if (el && el.checked) adds.push(cleanTxt(el.parentNode.textContent));
     });
-    if (document.getElementById('ar-est-directed').checked) {
-      var h = parseInt(document.getElementById('ar-est-hours').value) || 1;
-      var dv = DIRECTED[cur] * h;
-      rows.push(['جلسة توجيه مباشر · ' + h + ' ساعة', [dv, dv]]);
-      total += dv;
-      totalB += dv;
-    }
-    if (document.getElementById('ar-est-revision').checked) {
-      var rd = parseInt(document.getElementById('ar-est-rounds').value) || 1;
-      rows.push(['مراجعة إضافية · ' + rd + ' × 20% من الجلسة', [rec * 0.2 * rd, recB * 0.2 * rd]]);
-      total += rec * 0.2 * rd;
-      totalB += recB * 0.2 * rd;
-    }
-    if (document.getElementById('ar-est-excl').checked) {
-      rows.push(['حصرية · 30% من أجر التسجيل', [rec * 0.3, recB * 0.3]]);
-      total += rec * 0.3;
-      totalB += recB * 0.3;
-    }
+    rows.push('الإضافات · ' + (adds.length ? adds.join('، ') : 'بدون'));
     document.getElementById('ar-est-rows').innerHTML = rows.map(function(r) {
-      return '<div class="est-row"><span>' + r[0] + '</span><span class="v">' + fmtR(r[1][0], r[1][1]) + '</span></div>';
+      return '<div class="est-row"><span>' + r + '</span></div>';
     }).join('');
-    document.getElementById('ar-est-total').textContent = fmtR(total, totalB);
+    var msg = 'أهلاً زاك، عايز عرض سعر (من قائمة الأسعار):\n' + rows.map(function(r){ return '• ' + r; }).join('\n');
+    document.getElementById('ar-est-cta').href = 'https://api.whatsapp.com/send?phone=201016081474&text=' + encodeURIComponent(msg);
   }
   function setMode(m) {
     estMode = m;
@@ -1130,19 +1057,19 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     document.getElementById('ar-est-mins-field').style.display = m === 'line' ? 'none' : '';
     document.getElementById('ar-est-lines-field').style.display = m === 'line' ? '' : 'none';
     document.getElementById('ar-est-line-note').style.display = m === 'line' ? '' : 'none';
-    renderEst();
+    renderReq();
   }
   document.getElementById('ar-est-mode-min').addEventListener('click', function() { setMode('min'); });
   document.getElementById('ar-est-mode-line').addEventListener('click', function() { setMode('line'); });
-  document.getElementById('ar-est-lines').addEventListener('input', renderEst);
+  document.getElementById('ar-est-lines').addEventListener('input', renderReq);
   if (params.get('mode') === 'line') setMode('line');
   if (params.get('lines')) document.getElementById('ar-est-lines').value = params.get('lines');
   ['ar-est-voice','ar-est-mins','ar-est-lic','ar-est-priority','ar-est-source','ar-est-proof','ar-est-formats','ar-est-directed','ar-est-hours','ar-est-revision','ar-est-rounds','ar-est-excl'].forEach(function(id) {
     var el = document.getElementById(id);
-    el.addEventListener('input', renderEst);
-    el.addEventListener('change', renderEst);
+    el.addEventListener('input', renderReq);
+    el.addEventListener('change', renderReq);
   });
-  if (params.get('voice') && RATES[params.get('voice')]) document.getElementById('ar-est-voice').value = params.get('voice');
+  if (params.get('voice') && ['egyptian','english','msa'].indexOf(params.get('voice')) >= 0) document.getElementById('ar-est-voice').value = params.get('voice');
   if (params.get('mins')) document.getElementById('ar-est-mins').value = params.get('mins');
   if (params.get('lic')) document.getElementById('ar-est-lic').value = params.get('lic');
   (params.get('add') || '').split(',').forEach(function(a) {
@@ -1150,8 +1077,8 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
     if (el && el.type === 'checkbox') el.checked = true;
   });
   var _setCur = setCur;
-  setCur = function(c) { _setCur(c); renderEst(); };
-  renderEst();
+  setCur = function(c) { _setCur(c); renderReq(); };
+  renderReq();
 
   var links = ARROOT.querySelectorAll('.nav a.nl');
   var secs = ARROOT.querySelectorAll('section');
@@ -1211,5 +1138,20 @@ html[lang="ar"] .est-total #est-total{font-family:var(--ar-display)}
 <script>(function(){var sp=document.getElementById('zk-splash');function hide(){if(sp)sp.classList.add('done')}
 if(document.readyState==='complete')setTimeout(hide,350);else window.addEventListener('load',function(){setTimeout(hide,350)});setTimeout(hide,6000);
 document.querySelectorAll('.dlbtn').forEach(function(b){var i=document.createElement('img');i.className='zk-load-sm';i.alt='';i.src=sp.querySelector('img').src;b.appendChild(i);b.addEventListener('click',function(){b.classList.add('is-busy');setTimeout(function(){b.classList.remove('is-busy')},2500)})});})();</script>
+<script>
+(function(){
+  var WA = 'https://api.whatsapp.com/send?phone=201016081474&text=';
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest ? e.target.closest('.reqlink') : null;
+    if (!a) return;
+    e.preventDefault();
+    var ar = document.documentElement.lang === 'ar';
+    var item = a.getAttribute('data-req') || '';
+    var msg = ar ? ('أهلاً زاك، عايز عرض سعر لـ: ' + item + ' (من قائمة الأسعار).')
+                 : ('Hi Zak, I\'d like a quote for: ' + item + ' (from your rate card).');
+    window.open(WA + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
 </body>
 </html>
